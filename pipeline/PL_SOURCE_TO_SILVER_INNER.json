@@ -124,6 +124,8 @@
 			{
 				"name": "get-pat",
 				"type": "WebActivity",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "source to landing ingest",
@@ -153,6 +155,8 @@
 				"name": "trigger_databricks",
 				"description": "{\n  \"job_id\": 508452875344122,\n  \"notebook_params\": {\n    \"source_system\":     \"@{variables('source_system')}\",\n    \"table_name\":        \"@{variables('table_name')}\",\n    \"landing_timestamp\": \"@{variables('landing_timestamp')}\"\n  }\n}",
 				"type": "WebActivity",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "get-pat",
