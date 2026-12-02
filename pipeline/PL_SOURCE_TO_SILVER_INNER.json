@@ -120,6 +120,34 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "get-pat",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "source to landing ingest",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://caresync-mk-keyvault.vault.azure.net/secrets/dbx-pat?api-version=7.4",
+					"authentication": {
+						"type": "MSI",
+						"resource": "https://vault.azure.net"
+					}
+				}
 			}
 		],
 		"parameters": {
