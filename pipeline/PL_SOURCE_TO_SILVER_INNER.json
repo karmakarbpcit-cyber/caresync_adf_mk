@@ -170,7 +170,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"method": "GET",
+					"method": "POST",
 					"headers": {
 						"Authorization": {
 							"value": "@{concat('Bearer ', activity('get-pat').output.value)}",
@@ -178,7 +178,14 @@
 						},
 						"Content-Type": "application/json"
 					},
-					"url": " https://dbc-2c9f8df9-ebd2.cloud.databricks.com/api/2.1/jobs/run-now"
+					"url": " https://dbc-2c9f8df9-ebd2.cloud.databricks.com/api/2.1/jobs/run-now",
+					"body": {
+						"code": "BadRequest",
+						"message": null,
+						"target": "pipeline//runid/89f50b24-d814-4b3e-847b-ab01818ce347",
+						"details": null,
+						"error": null
+					}
 				}
 			}
 		],
