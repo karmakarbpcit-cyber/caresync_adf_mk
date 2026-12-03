@@ -5,6 +5,8 @@
 			{
 				"name": "read table details",
 				"type": "Lookup",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -34,6 +36,8 @@
 			{
 				"name": "Set variable1",
 				"type": "SetVariable",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"secureOutput": false,
@@ -51,6 +55,8 @@
 			{
 				"name": "source to landing ingest",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Set variable1",
@@ -136,7 +142,7 @@
 					"timeout": "0.12:00:00",
 					"retry": 0,
 					"retryIntervalInSeconds": 30,
-					"secureOutput": true,
+					"secureOutput": false,
 					"secureInput": false
 				},
 				"userProperties": [],
@@ -165,7 +171,7 @@
 					"timeout": "0.12:00:00",
 					"retry": 0,
 					"retryIntervalInSeconds": 30,
-					"secureOutput": true,
+					"secureOutput": false,
 					"secureInput": false
 				},
 				"userProperties": [],
@@ -173,19 +179,15 @@
 					"method": "POST",
 					"headers": {
 						"Authorization": {
-							"value": "@{concat('Bearer ', activity('get-pat').output.value)}",
+							"value": "concat('Bearer ', activity('get-pat').output.value)",
 							"type": "Expression"
 						},
 						"Content-Type": "application/json"
 					},
 					"url": " https://dbc-2c9f8df9-ebd2.cloud.databricks.com/api/2.1/jobs/run-now",
 					"body": {
-						"job_id": 508452875344122,
-						"notebook_params": {
-							"source_system": "@{variables('source_system')}",
-							"table_name": "@{variables('table_name')}",
-							"landing_timestamp": "@{variables('landing_timestamp')}"
-						}
+						"value": "{\"job_id\": 508452875344122}",
+						"type": "Expression"
 					}
 				}
 			}
